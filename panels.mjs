@@ -60,9 +60,9 @@ export function applyTheme(app,css){
     }
     if(card)tag(card,'composer')
    }
-   for(const rootPane of document.querySelectorAll('[class*="electron:bg-surface"],main:has([class*="electron:bg-surface"])')){
-    for(const el of rootPane.querySelectorAll('div,section,aside,button,a,span,li,label')){
-     if(el.closest(protectedUI+',svg,button[role="switch"]')||el.dataset.nyCodexGlass!==undefined)continue
+   for(const rootPane of document.querySelectorAll('.shell-debug-panel-margins')){
+    for(const el of rootPane.querySelectorAll('div,section,aside,header,footer,button,a,span,li,label')){
+     if(el.closest(protectedUI+',svg,button[role="switch"]')||el.dataset.nyCodexGlass!==undefined||el.dataset.nyglassPanel!==undefined||el.querySelector('webview,iframe,.monaco-editor,.cm-editor,.xterm'))continue
      if(isLightBg(getComputedStyle(el).backgroundColor)&&el.clientHeight>6&&el.clientWidth>12){
       el.dataset.nyCodexGlass=''
      }

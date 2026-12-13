@@ -111,14 +111,17 @@ html[data-nyglass=Codex] .shell-debug-panel-margins main > [class*="electron:bg-
 html[data-nyglass=Codex] [class*="electron:bg-surface"] :is(button[role="combobox"],button[aria-haspopup],select,input,textarea,[role="radiogroup"],[role="tablist"],kbd){
  background-color:rgba(48,40,74,.72)!important;color:#fafaff!important;border-color:rgba(255,239,249,.26)!important
 }
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-codex-glass],
 html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) [data-ny-codex-glass],
 html[data-nyglass=Codex] [class*="electron:bg-surface"] [data-ny-codex-glass],
 html[data-nyglass=Codex] [class*="electron:bg-surface"] :is(.bg-surface-card,.bg-surface-secondary,.bg-surface-elevated,.bg-token-main-surface-primary,.bg-token-main-surface-secondary,.bg-token-bg-primary,.bg-token-bg-secondary,.bg-white,.bg-card,.bg-secondary,.bg-muted){
- background-color:rgba(36,29,60,.62)!important;color:#fafaff!important;border-color:transparent!important;box-shadow:none!important
+ background-color:rgba(48,40,74,.72)!important;color:#fafaff!important;border-color:transparent!important;box-shadow:none!important
 }
+html[data-nyglass=Codex] .shell-debug-panel-margins button[data-ny-codex-glass]:hover,
 html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) button[data-ny-codex-glass]:hover{
- background-color:rgba(68,55,104,.74)!important
+ background-color:rgba(74,62,112,.84)!important
 }
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-codex-glass] :is(span,p,div,h1,h2,h3,h4,label,svg):not(button[role="switch"] *,pre *,code *),
 html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) [data-ny-codex-glass] :is(span,p,div,h1,h2,h3,h4,label,svg):not(button[role="switch"] *,pre *,code *){color:#fafaff!important}
 html[data-nyglass=Codex] [class*="electron:bg-surface"] a{color:#c9b8ff!important}
 html[data-nyglass=Codex] [class*="electron:bg-surface"] [role="progressbar"]{background-color:rgba(255,239,249,.16)!important}
