@@ -1,0 +1,4 @@
+两个客户端当前均已加载主题。完全退出后，请使用本目录的“启动Antigravity.command”或“启动Codex.command”开启带主题的版本。
+若从原应用图标普通启动，将使用原生外观。恢复原外观只需正常退出并按原方式打开。
+Antigravity 主题启动器复用 ~/Applications/Antigravity 简体中文.app 的中文词典。两款启动器使用 ChatGPT.app 捆绑的 Node。请保留目录结构。
+本地预览.html 和总览.html 是设计示例，真实项目、任务名、模型等由客户端原生显示。实机复核.txt 记录本次复核范围。

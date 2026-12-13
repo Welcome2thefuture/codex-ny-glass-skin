@@ -1,0 +1,297 @@
+html[data-nyglass]{--ink:19,14,38;--frost:246,203,230;--tint:#ffc4d9;--focus:rgba(255,177,211,.54);--edge:rgba(255,239,249,.24);--ny-sky:linear-gradient(180deg,rgba(var(--ink),.12),rgba(var(--ink),.06) 35%,rgba(6,8,22,.4));background:var(--ny-sky),var(--ny-photo) center center/cover fixed no-repeat!important}
+html[data-nyglass="Antigravity"],
+html[data-nyglass="Antigravity"] :is(body,.theme-standalone,.theme-light,.theme-dark,.dark,.light,[data-theme],[data-color-mode],.agy-shell){
+ color-scheme:dark;--ink:7,25,50;--frost:183,224,255;--tint:#bceaff;--focus:rgba(137,215,255,.63);--edge:#d7f3ff47;
+ --background:rgba(7,25,50,.92);--foreground:#f6f8ff;--card:rgba(7,25,50,.72);--card-foreground:#f6f8ff;
+ --popover:rgba(7,25,50,.96);--popover-foreground:#f6f8ff;--primary:#bceaff;--primary-foreground:#071932;
+ --secondary:rgba(183,224,255,.14);--secondary-foreground:#e4f1ff;--muted:rgba(183,224,255,.1);--muted-foreground:#d8eaff;
+ --tertiary-foreground:#d4e7ff;--accent:rgba(183,224,255,.18);--accent-foreground:#f6f8ff;
+ --border:rgba(215,243,255,.24);--input:rgba(215,243,255,.22);
+ --color-foreground:#f6f8ff;--color-muted-foreground:#d8eaff;--color-secondary-foreground:#e4f1ff;--color-tertiary-foreground:#d4e7ff;
+ --color-text-primary:#f6f8ff;--color-text-secondary:#e4f1ff;--color-text-tertiary:#d4e7ff;
+ color:#f6f8ff!important
+}
+html[data-nyglass] body,html[data-nyglass] body>:is(#root,#app,#__next),html[data-nyglass] [data-nyclear]{background:transparent!important}
+[data-nyglass-panel]{--opacity:.52;--blur:24px;--round:22px;--bevel:.32;--wash:linear-gradient(125deg,rgba(255,255,255,.14),rgba(255,255,255,.022) 32%,transparent 67%,rgba(var(--frost),.09));
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;color:#fafaff!important;
+ border-radius:var(--round)!important;backdrop-filter:blur(var(--blur)) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),inset 0 -1px 1px #ffffff0d,0 9px 28px #03061730!important}
+[data-nyglass-panel="sidebar"]{--opacity:.54;--blur:31px;--round:0;--bevel:.05;--edge:#ffffff18;--wash:linear-gradient(155deg,#ffffff12,transparent 50%,rgba(var(--ink),.32))}
+[data-nyglass-panel="composer"]{--opacity:.58;--blur:28px;--bevel:.54;transition:box-shadow .2s}
+[data-nyglass-panel="composer"]:focus-within{--edge:var(--focus);--bevel:.77;outline:2px solid rgba(var(--frost),.14);outline-offset:1px}
+[data-nyglass-panel="chat"]{--opacity:.77;--round:18px;--blur:16px;--bevel:.14;--edge:#ffffff1c;--wash:linear-gradient(115deg,#ffffff09,transparent)}
+[data-nyglass-panel="user"]{--opacity:.63;--round:18px 18px 6px 18px;--blur:18px;--wash:linear-gradient(100deg,rgba(var(--frost),.17),rgba(var(--frost),.09))}
+[data-nyglass-panel="action"]{--opacity:.51;--round:15px;--blur:14px;--bevel:.24}
+[data-nyglass-panel="menu"]{--opacity:.85;--blur:32px;--round:16px}
+
+html[data-nyglass] [data-ny-type] {font-family:-apple-system,BlinkMacSystemFont,system-ui,"PingFang SC",sans-serif!important}
+html[data-nyglass] [data-nyglass-panel]:focus-visible {outline:revert!important}
+html[data-nyglass="Antigravity"] .surface-composer[data-nyglass-panel] .surface-composer-card{background:transparent!important}
+html[data-nyglass="Antigravity"] :is(.bg-sidebar,.surface-composer)[data-nyglass-panel]{--foreground:#f6f8ff;--muted-foreground:#d9e4f4;--sidebar-foreground:#f7faff;--input-foreground:#fff;--card-foreground:white;--border:#ffffff30}
+html[data-nyglass="Antigravity"] .agy-home [data-testid="home-greeting"]{color:white!important;text-shadow:0 2px 8px #0009}
+html[data-nyglass=Antigravity] :is(.bg-sidebar[data-nyglass-panel],.surface-composer[data-nyglass-panel],.agy-home h1,.agy-home [data-testid=home-greeting],.agy-home button:not([data-nyglass-panel] button)):not([role=menu]) {
+ color:#fafaff!important;text-shadow:0 1px 4px #030c20ad
+}
+html[data-nyglass=Antigravity] :is(.bg-sidebar[data-nyglass-panel],.surface-composer[data-nyglass-panel],.agy-home h1,.agy-home [data-testid=home-greeting],.agy-home button) :is(button,a,span,div,h2,p,[contenteditable=true],svg):not([role=menu] *,[role=dialog] *,[role=listbox] *,pre *,code *,[role=alert] *,[class*="destructive"],[class*="error"],[class*="warning"]){
+ color:#f6f8ff!important;caret-color:white
+}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] :is(.bg-sidebar,.sticky,[class*="bg-sidebar"],.agy-button,.agy-button:hover){background-color:transparent!important}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] :is(a,button):is(:hover,[aria-current=page],[data-active=true]){background-color:#ffffff25!important}
+html[data-nyglass=Antigravity] .agy-home h1,html[data-nyglass=Antigravity] .agy-home h1 *{color:white!important;text-shadow:0 1px 4px #000,0 2px 16px #000!important}
+html[data-nyglass=Antigravity] .agy-home button:not(.surface-composer button){background-color:rgba(10,25,53,.65)!important;backdrop-filter:blur(16px)}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] :is([class*=placeholder],[data-placeholder])::before{color:#e0e9ff!important}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] button:hover{background-color:#ffffff24!important}
+html[data-nyglass=Antigravity] .agy-inset-shell{background:transparent!important}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel]{--opacity:.71}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel]{--opacity:.8}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] [data-testid=conversation-row-sidebar] :is(a,button,div):not([role=menu] *){background-color:transparent!important}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] [data-testid=conversation-row-sidebar]:is(:hover,:has([data-ny-active])) {background:#183d64b8!important}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] [data-testid=conversation-row-sidebar] a{background:#ffffff08!important}
+html[data-nyglass=Antigravity] .agy-inset-shell:has(.surface-composer):not(:has(.agy-home)){background:linear-gradient(#0513278c,#07162d65)!important}
+html[data-nyglass=Antigravity] :is([data-testid=agent-response],[data-testid=planner-response-text],[data-nyglass-panel=chat]) :is(h1,h2,h3,h4,p,td,th,li,blockquote,strong,em,summary,span,div):not(pre *,code *,[role=dialog] *,[class*="destructive"],[class*="error"],[class*="warning"],[class*="success"],[class*="text-green"],[class*="text-emerald"],[class*="text-amber"],[class*="text-red"],[class*="text-blue"]){color:#f6faff!important}
+html[data-nyglass=Antigravity] .agy-inset-shell :is(.text-muted-foreground,.text-secondary-foreground,.text-tertiary-foreground,.text-muted,.text-secondary,.text-tertiary):not(pre *,code *,.monaco-editor *,.xterm *,[role=dialog] *,[class*="destructive"],[class*="error"],[class*="warning"],[class*="success"]){color:#d8eaff!important;opacity:1!important}
+html[data-nyglass=Antigravity] .agy-inset-shell :is(button,time,svg):not(pre *,code *,.monaco-editor *,.xterm *,[role=menu] *,[role=dialog] *,[class*="destructive"],[class*="error"],[class*="warning"],[class*="success"],.surface-composer *){color:#dfedff!important}
+html[data-nyglass=Antigravity] [data-testid=planner-response-text] :is(td,th){border-color:#ffffff33!important}
+html[data-nyglass=Antigravity] [data-testid=planner-response-text] :is(th,code:not(pre code)){background:#203756!important;color:#d4edff!important}
+html[data-nyglass=Antigravity] [data-testid=planner-response-text]{--opacity:.81;--round:12px}
+html[data-nyglass=Antigravity] [data-ny-top]{color:#fafdff!important;text-shadow:0 1px 4px #001633}
+html[data-nyglass=Antigravity] button[data-ny-top]{background-color:#0b23477d!important}
+html[data-nyglass=Antigravity] [data-ny-fade]{background-image:linear-gradient(0deg,#08182f99,transparent)!important}
+html[data-nyglass=Antigravity] [data-testid=agent-response] :is(time,button:not([role=menu] button),svg:not(pre svg)){color:#dfedff!important;opacity:1!important}
+html[data-nyglass=Antigravity] :is([data-testid=agent-response],.agy-inset-shell) :is([class*="thinking" i],[class*="thought" i],[data-testid*="thinking" i],[data-testid*="thought" i],[data-testid*="status" i],[data-testid*="cancel" i]) :is(span,div,p,button,svg){color:#dfedff!important;opacity:1!important}
+html[data-nyglass=Antigravity] .bg-sidebar[data-nyglass-panel] [data-testid=conversation-row-sidebar] a[data-ny-active]{background:#37669f88!important;box-shadow:inset 0 0 0 1px #bedaff38}
+html[data-nyglass=Antigravity] [data-testid="user-message"],
+html[data-nyglass=Antigravity] .agy-user-bubble-frame{background:transparent!important;box-shadow:none!important}
+html[data-nyglass=Antigravity] .agy-user-bubble,
+html[data-nyglass=Antigravity] [data-nyglass-panel="user"]{
+ --opacity:.68;--round:20px 20px 6px 20px;--blur:18px;--bevel:.36;--edge:rgba(205,234,255,.28);
+ --wash:linear-gradient(125deg,rgba(var(--frost),.24),rgba(var(--frost),.08));
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;
+ color:#f6faff!important;border-radius:var(--round)!important;
+ backdrop-filter:blur(var(--blur)) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),0 8px 24px #03061730!important
+}
+html[data-nyglass=Antigravity] .agy-user-bubble :is(p,span,div,a):not(pre *,code *){color:#f6faff!important}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] :is([data-testid="voice-live-pill"],button[data-tooltip-id*="send"],button[aria-label*="发送"],button[aria-label*="Send"],button[type="submit"],.bg-foreground,.bg-primary){
+ background:linear-gradient(135deg,rgba(137,215,255,.34),rgba(55,102,159,.62))!important;
+ color:#f6faff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(183,224,255,.45),0 4px 12px rgba(4,16,38,.35)!important
+}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] :is([data-testid="voice-live-pill"],button[data-tooltip-id*="send"],button[aria-label*="发送"],button[aria-label*="Send"],button[type="submit"]):hover{
+ background:linear-gradient(135deg,rgba(137,215,255,.46),rgba(68,122,188,.74))!important
+}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] :is(button[data-tooltip-id*="send"],button[aria-label*="发送"],button[aria-label*="Send"],button[type="submit"]):is(:disabled,[aria-disabled="true"]){
+ background:rgba(183,224,255,.12)!important;color:rgba(216,234,255,.5)!important;box-shadow:inset 0 0 0 1px rgba(183,224,255,.2)!important
+}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel] :is([data-testid="voice-live-pill"],button[data-tooltip-id*="send"],button[aria-label*="发送"],button[aria-label*="Send"],button[type="submit"]) :is(svg,span){
+ color:#f6faff!important
+}
+html[data-nyglass=Antigravity] [data-ny-agy-glass]{
+ background:linear-gradient(125deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 34%,transparent 68%,rgba(var(--frost),.1)),rgba(var(--ink),.72)!important;
+ color:#f6faff!important;border-color:rgba(215,243,255,.26)!important;
+ backdrop-filter:blur(20px) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(215,243,255,.22)!important
+}
+html[data-nyglass=Antigravity] [data-ny-agy-glass] :is(span,p,div,button,svg):not(pre *,code *,[class*="destructive"],[class*="error"]){color:#f6faff!important}
+/* One image plane across the shell, including split view. */
+html[data-nyglass=Codex] {color-scheme:dark;--ny-sky:linear-gradient(180deg,#15132f82,#24143599 38%,#0c0d25a1);--ny-pale:#fcf9ff;--ny-soft:#e3e1f4;--color-text:#fcf9ff;--color-text-primary:#fcf9ff;--color-text-secondary:#e3e1f4;--color-text-tertiary:#d5cef0;--color-surface:rgba(25,20,44,.82);--color-surface-canvas:rgba(24,20,44,.81);--color-surface-card:rgba(36,29,60,.82);--color-surface-elevated:#26213b;--color-surface-elevated-secondary:#302b48;--color-token-bg-primary:rgba(28,23,48,.78);--color-token-bg-secondary:rgba(48,40,74,.72);--color-token-bg-tertiary:rgba(62,52,94,.72);--color-token-text-primary:#fcf9ff;--color-token-text-secondary:#e3e1f4;--color-token-text-tertiary:#d5cef0;--background:rgba(24,20,44,.86);--foreground:#fcf9ff;--card:rgba(36,29,60,.78);--card-foreground:#fcf9ff;--secondary:rgba(48,40,74,.72);--secondary-foreground:#fcf9ff;--muted:rgba(48,40,74,.58);--muted-foreground:#d5cef0;--border:rgba(255,239,249,.22);--input:rgba(255,239,249,.22);--color-border:rgba(255,239,249,.22);--app-shell-panel-background:transparent}
+html[data-nyglass=Codex] .macos-window-backdrop,
+html[data-nyglass=Codex] .shell-debug-panel-margins .pointer-events-none.bg-surface,
+html[data-nyglass=Codex] .shell-debug-panel-margins .rounded-s-xl-base.bg-surface,
+html[data-nyglass=Codex] main.bg-surface.no-drag,
+html[data-nyglass=Codex] main.bg-surface.no-drag > .absolute.inset-0.bg-surface,
+html[data-nyglass=Codex] .shell-debug-panel-margins main:has(.thread-scroll-container,.sidebar-navigation,[class*="ComposerLayoutRoot-"],[class*="electron:bg-surface"]){background:transparent!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins main > [class*="electron:bg-surface"]{
+ background:linear-gradient(180deg,rgba(17,15,36,.12),rgba(16,13,35,.22))!important;
+ backdrop-filter:none!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main > [class*="electron:bg-surface"] :is(h1,h2,h3,p,span,label,div):not(button *,kbd *){
+ text-shadow:0 1px 3px rgba(9,4,25,.65)
+}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] :is(button[role="combobox"],button[aria-haspopup],select,input,textarea,[role="radiogroup"],[role="tablist"],kbd){
+ background-color:rgba(48,40,74,.72)!important;color:#fafaff!important;border-color:rgba(255,239,249,.26)!important
+}
+html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) [data-ny-codex-glass],
+html[data-nyglass=Codex] [class*="electron:bg-surface"] [data-ny-codex-glass],
+html[data-nyglass=Codex] [class*="electron:bg-surface"] :is(.bg-surface-card,.bg-surface-secondary,.bg-surface-elevated,.bg-token-main-surface-primary,.bg-token-main-surface-secondary,.bg-token-bg-primary,.bg-token-bg-secondary,.bg-white,.bg-card,.bg-secondary,.bg-muted){
+ background-color:rgba(36,29,60,.62)!important;color:#fafaff!important;border-color:transparent!important;box-shadow:none!important
+}
+html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) button[data-ny-codex-glass]:hover{
+ background-color:rgba(68,55,104,.74)!important
+}
+html[data-nyglass=Codex] main:has([class*="electron:bg-surface"]) [data-ny-codex-glass] :is(span,p,div,h1,h2,h3,h4,label,svg):not(button[role="switch"] *,pre *,code *){color:#fafaff!important}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] a{color:#c9b8ff!important}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] [role="progressbar"]{background-color:rgba(255,239,249,.16)!important}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] [role="progressbar"] > div{background-color:#c49bff!important}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] button[role="switch"]{
+ background-color:rgba(88,76,126,.68)!important;border-radius:9999px!important;box-shadow:none!important
+}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] button[role="switch"]:is([aria-checked="true"],[data-state="checked"]){
+ background-color:rgba(168,128,245,.85)!important;border-radius:9999px!important;box-shadow:none!important
+}
+html[data-nyglass=Codex] [class*="electron:bg-surface"] :is([role="radiogroup"],[role="tablist"]) > :is(button,[role="radio"],[role="tab"])[aria-checked="false"],
+html[data-nyglass=Codex] [class*="electron:bg-surface"] :is([role="radiogroup"],[role="tablist"]) > :is(button,[role="radio"],[role="tab"])[aria-selected="false"]{
+ background-color:transparent!important;color:#dcd6f2!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins{
+ background:#1b172f var(--ny-sky) center/cover no-repeat!important;
+ background-image:var(--ny-sky),var(--ny-scene)!important;
+ background-size:cover,cover!important;background-position:center,center!important;
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins:has(.thread-scroll-container) main:has(.thread-scroll-container),
+html[data-nyglass=Codex] .shell-debug-panel-margins main:has([class*="ComposerLayoutRoot-"]),
+html[data-nyglass=Codex] [class*="app-shell-panel-background"]:has([class*="browser-toolbar"]){background:transparent!important}
+html[data-nyglass=Codex] .sidebar-navigation[data-nyglass-panel=sidebar]{
+ --blur:24px;--opacity:.34;--round:0;--bevel:.16;--edge:#ffffff22;
+ --wash:linear-gradient(155deg,rgba(255,255,255,.14),transparent 48%,rgba(var(--ink),.28));
+ box-shadow:inset -1px 0 rgba(255,239,249,.18)!important;backdrop-filter:blur(24px) saturate(155%)!important
+}
+html[data-nyglass=Codex] .sidebar-navigation :is(nav,.sidebar-foreground){background:transparent!important}
+html[data-nyglass=Codex] .sidebar-navigation :is(.sidebar-item,a,button):hover{background-color:#fff2!important}
+html[data-nyglass=Codex] .sidebar-navigation :is([aria-current=page],[aria-selected=true],[data-active=true]){background:#b0a0dc42!important}
+html[data-nyglass=Codex] .thread-scroll-container{background:linear-gradient(180deg,#110f2421,#100d2330)!important;color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .thread-scroll-container :is(.markdown,[class*="markdown-body"],[class*="activity-header"],[class*="Paragraph-"],table):not(pre *,[data-nyglass-panel] *,[class*="user-message"] *){
+ color:var(--ny-pale)!important;text-shadow:0 1px 3px #090419aa
+}
+html[data-nyglass=Codex] .thread-scroll-container :is(.markdown,table):not(pre *,[data-nyglass-panel] *,[class*="user-message"] *){
+ background:rgba(17,14,38,.39)!important;box-shadow:0 0 0 6px rgba(17,14,38,.39);border-radius:8px
+}
+html[data-nyglass=Codex] .thread-scroll-container :is(th,td){border-color:#fff3!important}
+html[data-nyglass=Codex] .thread-scroll-container :is(th,td,li,p,h1,h2,h3,h4,strong,blockquote):not([class*="user-message"] *,[data-nyglass-panel] *,[role=dialog] *,[role=menu] *,pre *,code *,[class*=warning],[class*=error],[class*=danger]){color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .thread-scroll-container code:not(pre code){background:#211935ed!important;color:#ffe1ef!important}
+html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is([class*="rounded-"][class*="bg-"],[class*="bubble"]){background:#372f51ee!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff30}
+html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is(p,span,div):not(pre *,code *,[role=menu] *){color:#fff7fc!important}
+html[data-nyglass=Codex] .thread-scroll-container :is([class*="user-message"] [class*="bg-"],[class*="user-message"] [class*="surface"]):not(pre *,code *,[role=menu] *){background-color:#3a3055ed!important}
+html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]{
+ --opacity:.46;--blur:28px;--round:22px;--bevel:.56;--edge:rgba(255,220,240,.34);
+ --wash:linear-gradient(125deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 34%,transparent 68%,rgba(var(--frost),.14));
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;
+ backdrop-filter:blur(28px) saturate(165%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),inset 0 -1px 1px #ffffff14,0 12px 34px rgba(4,3,18,.44)!important
+}
+html[data-nyglass=Codex] [data-nyglass-panel=composer] :is([contenteditable=true],.ProseMirror,.ProseMirror p,.ProseMirror span){color:#fff!important;caret-color:white}
+html[data-nyglass=Codex] .shell-debug-panel-margins :is(.sidebar-navigation,.thread-scroll-container,[data-nyglass-panel=composer],[class*="app-shell-tab"],[class*="browser-toolbar"],[data-ny-bar]) :is(.truncate,.text-base,.text-sm,.text-xs,.text-primary,.text-secondary,.text-tertiary,.text-fade-truncate,.text-token-text-primary,.text-token-text-secondary,button,a,button svg,span[class*=text-]):not(dialog *,[role=menu] *,[role=dialog] *,[role=listbox] *,[role=alert] *,[role=menuitem],.bg-surface-elevated *,.bg-surface-card *,[class*="popover"] *,pre *,code *,.monaco-editor *,.xterm *,[class*="danger"],[class*="warning"],[class*="error"],[class*="success"],[class*="primary-solid"],[class*="primary-solid"] *){color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar]{color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar]:is(button,[role=tab]):hover{background-color:#fff2!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar][aria-selected=true]{background:#28203f99!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins [class*="border-b"]:has(>div>[class*="browser-toolbar"]){background:#1d193752!important}
+html[data-nyglass=Codex] [class*="browser-toolbar"] [class*="controlSurface-"]{background:#15173069!important;box-shadow:inset 0 0 0 1px #ffffff30!important}
+html[data-nyglass=Codex] [class*="browser-toolbar"] :is(input,button,svg,[class*="addressText-"]){color:#fbf8ff!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-nyglass-panel=composer] button :is([class*="caution"],[class*="warning"],[class*="orange"],[class*="amber"],[class*="danger"],[class*="critical"]) svg,
+html[data-nyglass=Codex] .shell-debug-panel-margins [data-nyglass-panel=composer] button svg:is([class*="caution"],[class*="warning"],[class*="orange"],[class*="amber"],[class*="danger"],[class*="critical"]){color:#ffcd87!important}
+
+/* Native sheets share the window's photo coordinates, even when opened later. */
+html[data-nyglass] :is(.agy-dialog,.settings-dialog,[role=menu],[role=listbox],.agy-popover,.agy-dropdown-menu,[role=alertdialog],dialog[open],[role=dialog]:not(:has(.agy-dialog,.settings-dialog))){
+ color-scheme:dark;--foreground:#f4f7ff;--muted-foreground:#c6d5ea;--sidebar-foreground:#eef5ff;--sidebar-accent:#aecdf82d;--sidebar-accent-foreground:#fff;
+ --background:rgba(var(--ink),.9);--sidebar:rgba(var(--ink),.45);--popover:rgba(var(--ink),.97);--popover-foreground:#f5f8ff;--card:rgba(var(--ink),.5);--card-foreground:#f5f8ff;--muted:#adc3e221;--border:#ccdcff2e;--input:#d4e4ff30;
+ --color-surface:rgba(var(--ink),.78);--color-surface-card:rgba(var(--ink),.6);--color-surface-primary:rgba(var(--ink),.82);--color-surface-secondary:#a7b6e01c;--color-surface-tertiary:#b0bded23;
+ --color-token-bg-primary:rgba(var(--ink),.8);--color-token-bg-secondary:#adb6ee1c;--color-token-bg-fog:#15193257;--color-border:#dcdeff29;--color-text-primary:#f6f4ff;--color-text-secondary:#d6d8ee;--color-text-tertiary:#c3c9e1;
+ color:#f5f7ff!important;background-color:rgba(var(--ink),.96)!important;border-color:var(--edge)!important
+}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog){
+ background:linear-gradient(155deg,rgba(var(--ink),.78),rgba(var(--ink),.69) 43%,rgba(var(--ink),.85)),var(--ny-scene) center/cover fixed no-repeat, rgb(var(--ink))!important;
+ box-shadow:inset 0 1px #ffffff36,inset 0 0 0 1px #d8e4ff22,0 24px 72px #03061660!important
+}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(.bg-background.h-full,.settings-dialog-content,.settings-dialog-panel-header,.bg-token-bg-primary){background:transparent!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(.bg-sidebar.h-full,.settings-dialog-sidebar){background:rgba(var(--ink),.37)!important;backdrop-filter:blur(22px) saturate(130%);box-shadow:inset -1px 0 #dfeaff20}
+html[data-nyglass] .agy-dialog .sticky.bg-sidebar{background:rgba(var(--ink),.72)!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(.agy-field,.agy-select-trigger,[role=combobox],select,textarea,input[type=search]:not(.agy-field *)){color:#eef5ff!important;background-color:#9cbcf822!important;border-color:#d5e8ff44!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(input,textarea)::placeholder{color:#c1d2e6!important}
+html[data-nyglass=Antigravity] :is(.agy-dialog,.settings-dialog) :is(h1,h2,h3,h4,h5,h6,p,span,div,label,a,li,td,th,button,svg):not(pre *,code *,.monaco-editor *,.xterm *,[role=menu] *,[class*="destructive"],[class*="error"],[class*="warning"],[class*="success"],[class*="text-green"],[class*="text-emerald"],[class*="text-amber"],[class*="text-red"],[class*="text-blue"]){color:#f5f8ff!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog,.agy-popover,[role=menu],[role=listbox]) :is(.text-muted-foreground,.text-token-text-secondary,.text-token-text-tertiary,.text-secondary,.text-tertiary-foreground,.text-secondary-foreground){color:#d2e3f8!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(.bg-sidebar,.settings-dialog-sidebar) :is(button,a,[role=tab]):hover,
+html[data-nyglass] :is([role=menu],[role=listbox]) :is([role=menuitem],[role=option]):is(:hover,[data-highlighted]){background:#b4cbf427!important;color:white!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog) :is(.bg-sidebar,.settings-dialog-sidebar) :is([aria-current=page],[data-active=true],[aria-selected=true],.bg-sidebar-accent){background:rgba(var(--frost),.2)!important;color:#fff!important}
+html[data-nyglass] :is([role=menu],[role=listbox],.agy-popover,.agy-dropdown-menu):not(:empty){backdrop-filter:blur(22px) saturate(135%);border-color:#c7daff3d!important}
+
+/* A placeholder is rendered separately from its editable paragraph. */
+html[data-nyglass=Codex]{--ny-hint:#e5defa;--ny-key:#f6f1ff}
+html[data-nyglass=Antigravity]{--ny-hint:#d8eaff;--ny-key:#eff8ff}
+html[data-nyglass] :is([data-nyglass-panel],.agy-dialog,.settings-dialog,.agy-overlay,[role=menu],[role=listbox],[role=dialog],[role=tooltip],[class*="browser-toolbar"],.thread-scroll-container,.sidebar-navigation,.agy-home,[class*="ComposerLayoutRoot-"]){
+ --color-text-tooltip-shortcut:var(--ny-key);--color-background-tooltip-shortcut:#34405c;
+ --composer-editor-placeholder-opacity:1;--opacity-composer-placeholder:1;
+ --color-text-secondary:#e4e5f6;--color-text-tertiary:var(--ny-hint);--secondary-foreground:var(--ny-hint);--muted-foreground:var(--ny-hint);
+}
+html[data-nyglass] :is([data-nyglass-panel=composer],[class*="ComposerLayoutRoot-"],.surface-composer) :is(.ProseMirror .placeholder,.is-editor-empty,[data-placeholder])::before,
+html[data-nyglass] :is([data-nyglass-panel=composer],[class*="ComposerLayoutRoot-"],.surface-composer) [data-placeholder]::after,
+html[data-nyglass] :is([data-nyglass-panel],.agy-dialog,.settings-dialog,[role=dialog],[role=menu],[class*="browser-toolbar"],.agy-overlay) :is(input,textarea)::placeholder,
+html[data-nyglass] :is(.surface-composer,[data-nyglass-panel=composer]) :is(.composer-placeholder,[class*="placeholder" i]:not([contenteditable=true],p)){
+ color:var(--ny-hint)!important;-webkit-text-fill-color:var(--ny-hint)!important;opacity:1!important;text-shadow:0 1px 2px #060d2266
+}
+html[data-nyglass] :is([role=tooltip],.agy-overlay){color:#f9faff!important;background-color:rgba(var(--ink),.97)!important;--color-text-tooltip:#f8faff}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog,.agy-overlay,[role=menu],[role=listbox],[role=tooltip],[role=dialog],[data-nyglass-panel],.sidebar-navigation,.agy-home,.thread-scroll-container,[class*="browser-toolbar"],[class*="ComposerLayoutRoot-"]) :is(kbd,.agy-shortcut-keycap,[data-slot=dropdown-menu-shortcut],[class*="shortcut-key" i],[class*="shortcutLabel" i],[class*="keyboardShortcut" i]):not(pre *,code *,.monaco-editor *,.xterm *,[disabled] *,[aria-disabled=true] *){
+ color:var(--ny-key)!important;background-color:rgba(var(--ink),.78)!important;border-color:#dbdeff57!important;text-shadow:none!important
+}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog,.agy-overlay,[role=menu],[role=listbox],[role=tooltip],[role=dialog],[data-nyglass-panel],.sidebar-navigation,.agy-home,.thread-scroll-container) kbd :is(span,svg){color:var(--ny-key)!important}
+html[data-nyglass] :is(.agy-dialog,.settings-dialog,.agy-overlay,[role=menu],[role=tooltip],[role=listbox],[role=dialog]) :is(.text-secondary-foreground,.text-muted-foreground,.text-secondary,.text-tertiary,.agy-overlay-item:not([data-highlighted]),.text-token-text-secondary,.text-token-text-tertiary):not([aria-disabled=true],[disabled],.monaco-editor *,pre *,code *){color:var(--ny-hint)!important}
+html[data-nyglass] .agy-dialog .agy-field input[type=search]{background:transparent!important}
+html[data-nyglass] .agy-dialog .inline-flex.rounded-lg:has(>button[aria-pressed]){background:#081b36bd!important}
+html[data-nyglass] .agy-dialog .inline-flex.rounded-lg>button[aria-pressed=true]{background:#41618aab!important;color:white!important}
+html[data-nyglass=Codex] :is(.settings-dialog,[role=dialog],[role=menu],[role=listbox],.thread-scroll-container,.sidebar-navigation){--color-surface-canvas:rgba(24,20,44,.81);--color-surface-elevated:#26213b;--color-surface-elevated-secondary:#302b48;--color-text-emphasis:#faf6ff}
+html[data-nyglass=Codex] .settings-dialog :is(.bg-surface,.bg-surface-card,.bg-surface-primary,.bg-surface-secondary){background-color:#211c39aa!important;color:#f7f4ff!important}
+html[data-nyglass=Codex] .thread-scroll-container :is(.text-tertiary,.text-secondary,time):not(pre *,code *,[role=alert] *,.monaco-editor *,.bg-surface-card *){color:var(--ny-hint)!important}
+html[data-nyglass=Antigravity] .surface-composer[data-nyglass-panel=composer] :is(p,div).pointer-events-none.absolute.select-none.overflow-hidden.top-2:not(:empty){
+ color:#d8eaff!important;opacity:1!important;-webkit-text-fill-color:#d8eaff!important
+}
+html[data-nyglass=Antigravity] .agy-dialog .agy-field input.bg-transparent{background:transparent!important}
+html[data-nyglass=Antigravity] .agy-dialog .agy-card:has(button[aria-label*="⌘"]) :is(button[aria-label*="⌘"],button[aria-label*="⇧"]) :is(span,kbd){color:#eff8ff!important}
+
+/* Auxiliary views. Leave embedded sites and editor surfaces alone. */
+html[data-nyglass=Antigravity] .agy-sheet:not(:has(.surface-composer,.agy-home,webview,iframe,.monaco-editor,.xterm)) .browser-hole-opaque > .flex-1.min-h-0.flex.flex-col:has([class~="@container/sidecars"]),
+html[data-nyglass=Antigravity] .agy-sheet:not(:has(.surface-composer,.agy-home,webview,iframe,.monaco-editor,.xterm)) [class~="@container/sidecars"]{
+ background-color:transparent!important;--foreground:#f5f8ff;--secondary-foreground:#dcecff;--muted-foreground:#d8eaff;--tertiary-foreground:#cbdff8;--border:#c4e1ff38;--card:#0e2542ce;color:#f5f8ff!important
+}
+html[data-nyglass=Antigravity] .agy-sheet:not(:has(.surface-composer,.agy-home,webview,iframe,.monaco-editor,.xterm)) [class~="@container/sidecars"]{
+ background:linear-gradient(155deg,#071932c9,#071932b8 50%,#04112acf),var(--ny-scene) center/cover fixed no-repeat,#08182f!important
+}
+html[data-nyglass=Antigravity] .agy-sheet [class~="@container/sidecars"] :is(.text-tertiary-foreground,.text-muted-foreground,.text-secondary-foreground):not(pre *,code *,.monaco-editor *,.xterm *,[aria-disabled=true] *){color:#d8eaff!important}
+html[data-nyglass=Antigravity] .agy-sheet :is(.agy-field,input.bg-transparent) input::placeholder,
+html[data-nyglass=Antigravity] .agy-sheet [class~="@container/sidecars"] input[placeholder]::placeholder{color:#d8eaff!important;opacity:1!important}
+html[data-nyglass=Antigravity] .agy-sheet [class~="@container/sidecars"] .agy-field{background-color:#0c2241c7!important;border-color:#cfeaff47!important;color:#edf6ff!important}
+html[data-nyglass=Codex] :is(.settings-dialog,[role=menu],[role=listbox],[role=dialog],[data-cmdk-root]):not(.monaco-editor *,.xterm *){
+ --color-text-primary:#fbfaff;--color-text-secondary:#e7e4f8;--color-text-tertiary:#ded9f4;--color-surface-canvas:#19162ee8;--color-surface-elevated:#27213b;--color-surface-card:#2c2544d9;--color-text-tooltip-shortcut:#f6f1ff
+}
+html[data-nyglass=Codex] [data-cmdk-root]:not(.monaco-editor *,.xterm *){background:#201c35f5!important;color:#f7f5ff!important}
+html[data-nyglass=Codex] :is([data-cmdk-root],[role=listbox],[role=dialog],.settings-dialog) input::placeholder{color:#e5defa!important;opacity:1!important}
+html[data-nyglass=Codex] :is([data-cmdk-root],[role=dialog],[role=menu],.settings-dialog) :is([data-cmdk-shortcut],kbd,[class*="text-tooltip-shortcut"]){color:#f6f1ff!important;background-color:#382e51!important}
+html[data-nyglass=Antigravity] .agy-sheet .flex-1.flex.flex-col.overflow-hidden.h-full.bg-background:has(.agy-pill,.agy-spotlight-host){
+ background:linear-gradient(155deg,#071932cc,#071932bc 50%,#04112acf),var(--ny-scene) center/cover fixed no-repeat,#08182f!important;
+ --foreground:#f5f8ff;--secondary-foreground:#dcecff;--muted-foreground:#d8eaff;--tertiary-foreground:#d3e6ff;--border:#c4e1ff38;--card:#0e2542ce;color:#f5f8ff!important
+}
+html[data-nyglass=Antigravity] .agy-sheet .sticky.bg-background:has(.agy-pill){background:#06193366!important;backdrop-filter:blur(18px)}
+html[data-nyglass=Antigravity] .agy-sheet .agy-spotlight-card{background-color:#0e2542d4!important}
+html[data-nyglass=Antigravity] .agy-sheet .bg-background:has(.agy-pill) :is(.text-tertiary-foreground,.text-muted-foreground,.text-secondary-foreground){color:#d8eaff!important}
+
+/* Codex native menus: label, counter and title have distinct foreground tokens. */
+html[data-nyglass=Codex] :is([role=menu],[role=listbox],.Menu-XroMTp,[class^="Menu-"]:has([class*="RowContent-"]),[data-cmdk-root],.command-menu-dialog,.global-command-menu-dialog){
+ --color-text:#fff!important;--color-text-primary:#fff!important;--color-text-secondary:#fff!important;--color-text-tertiary:#fff!important;
+ --color-text-emphasis:#fff;--color-surface:#201b35;--color-surface-elevated:#211c37;--color-codex-application-menu:#1b172e;--color-codex-application-menu-selection:#45405a;
+ --input-placeholder-text-color:#eeeaff;--menu-danger-color:#ff9da8;
+ color:#fff!important;background-color:rgba(21,17,41,.97)!important;border-color:#dfd7ff38!important
+}
+html[data-nyglass=Codex] :is([role=menu],[role=listbox],.Menu-XroMTp,[class*="MenuList-"],[data-cmdk-root]) :is([class*="Title-"],[class*="Description-"],[class*="ItemContent-"],[class*="RowContent-"],[class*="SelectItemValue-"],[role=menuitem],[role=option],.text-default,.text-secondary,.text-tertiary,.tabular-nums,[cmdk-item]):not(:where([data-color=danger],[data-color=danger] *,[aria-disabled=true],[aria-disabled=true] *,[data-disabled],[data-disabled] *,[class*="danger"],[class*="warning"],[class*="success"],[class*="error"],[role=alert] *,pre *,code *,.monaco-editor *,.xterm *)){
+ color:#fff!important
+}
+html[data-nyglass=Codex] :is([role=menu],.Menu-XroMTp,[class*="MenuList-"]):has(.text-default.tabular-nums.whitespace-nowrap) :is(span,div,p,label,button,[role=menuitem]):not(:where([data-color=danger],[data-color=danger] *,[class*="warning"],[class*="danger"],[role=alert] *,[aria-disabled=true] *,[aria-disabled=true],button:disabled)){
+ color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+html[data-nyglass=Codex] :is([role=menu],.Menu-XroMTp,[class*="MenuList-"]):has(.text-default.tabular-nums.whitespace-nowrap) :is([class*="Title-"],[class*="Description-"],.tabular-nums,[class*="ItemContent-"],[class*="RowContent-"]):not([aria-disabled=true] *){opacity:1!important}
+html[data-nyglass=Codex] :is([role=menu],.Menu-XroMTp,[class*="MenuList-"]) :is([role=menuitem],[class*="MenuItem-"]):is([data-highlighted],[aria-selected=true],:hover,:focus-visible):not([data-color=danger],[aria-disabled=true],[data-disabled]){background-color:#494360!important}
+html[data-nyglass=Codex] :is(.settings-dialog,.command-menu-dialog,.global-command-menu-dialog,[role=dialog],[role=tooltip],[data-nyglass-panel=composer],.sidebar-navigation,[class*="browser-toolbar"]){--color-text:#fafaff;--color-text-secondary:#ece9fc;--color-text-tertiary:#e5defa}
+html[data-nyglass=Codex] :is(.settings-dialog,.command-menu-dialog,.global-command-menu-dialog) :is(.text-default,.text-primary,.text-secondary,.text-tertiary,kbd):not(pre *,code *,.monaco-editor *,.xterm *,[data-color=danger] *,[disabled] *){color:#fafaff!important}
+html[data-nyglass=Codex] :is([class*="ModelPickerDropdownContent-"],.command-menu-dialog,.global-command-menu-dialog,.codex-toast-area [data-sonner-toast]:is([data-type=normal],[data-type=default],[data-type=info])){
+ --color-text:#fff;--color-text-secondary:#f5f2ff;--color-text-tertiary:#e5defa;--color-surface:#211b37;--color-surface-elevated:#211b37;--color-surface-card:#302846;
+ background-color:#211b37fa!important;color:#fff!important;border-color:#e5deff38!important
+}
+html[data-nyglass=Codex] :is([class*="ModelPickerDropdownContent-"],.command-menu-dialog,.global-command-menu-dialog) :is(input,textarea)::placeholder{color:#e5defa!important;opacity:1!important}
+html[data-nyglass=Codex] .thread-scroll-container [class*="extension:border"].rounded-2xl{
+ background:linear-gradient(130deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 34%,transparent 68%,rgba(var(--frost),.12)),rgba(var(--ink),.46)!important;
+ backdrop-filter:blur(24px) saturate(160%)!important;
+ border-color:rgba(255,239,249,.26)!important;color:var(--ny-pale)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,239,249,.22),inset 0 -1px 1px #ffffff0f,0 12px 32px rgba(6,4,20,.4)!important
+}
+html[data-nyglass=Codex] .thread-scroll-container [class*="extension:border"].rounded-2xl :is(span,div,a,button,svg):not([class*="danger"],[class*="warning"],[class*="error"]){color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .sidebar-navigation [class*="face-"].rounded-full{background:rgba(58,44,79,.65)!important;color:#f6f1ff!important;box-shadow:none!important;border:none!important}
+html[data-nyglass=Codex] .sidebar-navigation [class*="face-"].rounded-full[data-alert="true"]{background:rgba(196,78,128,.3)!important;color:#fff0f6!important;box-shadow:none!important;border:none!important}
+html[data-nyglass=Codex] .thread-scroll-container .rounded-full:has(>svg):not(button,[class*="user-message"] *){background:rgba(58,44,79,.72)!important;color:#f6f1ff!important;box-shadow:inset 0 0 0 1px rgba(255,239,249,.24)!important}
+html[data-nyglass=Codex] [data-nyglass-panel=composer] :is([class*="ComposerDropdownLabelValue-"],[class*="ModelPickerTriggerModelText-"],[class*="ModelPickerTriggerPlaceholder-"]){color:#fff!important}
