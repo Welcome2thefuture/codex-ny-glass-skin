@@ -97,7 +97,7 @@ html[data-nyglass=Antigravity] [data-ny-agy-glass]{
 }
 html[data-nyglass=Antigravity] [data-ny-agy-glass] :is(span,p,div,button,svg):not(pre *,code *,[class*="destructive"],[class*="error"]){color:#f6faff!important}
 /* One image plane across the shell, including split view. */
-html[data-nyglass=Codex] {color-scheme:dark;--ny-sky:linear-gradient(180deg,#15132f82,#24143599 38%,#0c0d25a1);--ny-pale:#fcf9ff;--ny-soft:#e3e1f4;--color-text:#fcf9ff;--color-text-primary:#fcf9ff;--color-text-secondary:#e3e1f4;--color-text-tertiary:#d5cef0;--color-surface:rgba(25,20,44,.82);--color-surface-canvas:rgba(24,20,44,.81);--color-surface-card:rgba(36,29,60,.82);--color-surface-elevated:#26213b;--color-surface-elevated-secondary:#302b48;--color-token-bg-primary:rgba(28,23,48,.78);--color-token-bg-secondary:rgba(48,40,74,.72);--color-token-bg-tertiary:rgba(62,52,94,.72);--color-token-text-primary:#fcf9ff;--color-token-text-secondary:#e3e1f4;--color-token-text-tertiary:#d5cef0;--background:rgba(24,20,44,.86);--foreground:#fcf9ff;--card:rgba(36,29,60,.78);--card-foreground:#fcf9ff;--secondary:rgba(48,40,74,.72);--secondary-foreground:#fcf9ff;--muted:rgba(48,40,74,.58);--muted-foreground:#d5cef0;--border:rgba(255,239,249,.22);--input:rgba(255,239,249,.22);--color-border:rgba(255,239,249,.22);--app-shell-panel-background:transparent}
+html[data-nyglass=Codex] {color-scheme:dark;--ny-sky:linear-gradient(180deg,#15132f68,#24143577 38%,#0c0d257e);--ny-pale:#fcf9ff;--ny-soft:#e3e1f4;--color-text:#fcf9ff;--color-text-primary:#fcf9ff;--color-text-secondary:#e3e1f4;--color-text-tertiary:#d5cef0;--color-surface:rgba(25,20,44,.82);--color-surface-canvas:rgba(24,20,44,.81);--color-surface-card:rgba(36,29,60,.82);--color-surface-elevated:#26213b;--color-surface-elevated-secondary:#302b48;--color-token-bg-primary:rgba(28,23,48,.78);--color-token-bg-secondary:rgba(48,40,74,.72);--color-token-bg-tertiary:rgba(62,52,94,.72);--color-token-text-primary:#fcf9ff;--color-token-text-secondary:#e3e1f4;--color-token-text-tertiary:#d5cef0;--background:rgba(24,20,44,.86);--foreground:#fcf9ff;--card:rgba(36,29,60,.78);--card-foreground:#fcf9ff;--secondary:rgba(48,40,74,.72);--secondary-foreground:#fcf9ff;--muted:rgba(48,40,74,.58);--muted-foreground:#d5cef0;--border:rgba(255,239,249,.22);--input:rgba(255,239,249,.22);--color-border:rgba(255,239,249,.22);--app-shell-panel-background:transparent}
 html[data-nyglass=Codex] .macos-window-backdrop,
 html[data-nyglass=Codex] .shell-debug-panel-margins .pointer-events-none.bg-surface,
 html[data-nyglass=Codex] .shell-debug-panel-margins .rounded-s-xl-base.bg-surface,
@@ -155,7 +155,7 @@ html[data-nyglass=Codex] .sidebar-navigation[data-nyglass-panel=sidebar]{
 html[data-nyglass=Codex] .sidebar-navigation :is(nav,.sidebar-foreground){background:transparent!important}
 html[data-nyglass=Codex] .sidebar-navigation :is(.sidebar-item,a,button):hover{background-color:#fff2!important}
 html[data-nyglass=Codex] .sidebar-navigation :is([aria-current=page],[aria-selected=true],[data-active=true]){background:#b0a0dc42!important}
-html[data-nyglass=Codex] .thread-scroll-container{background:linear-gradient(180deg,#110f2421,#100d2330)!important;color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .thread-scroll-container{background:linear-gradient(180deg,#110f240d,#100d2319)!important;color:var(--ny-pale)!important}
 html[data-nyglass=Codex] .thread-scroll-container :is(.markdown,[class*="markdown-body"],[class*="activity-header"],[class*="Paragraph-"],table):not(pre *,[data-nyglass-panel] *,[class*="user-message"] *){
  color:var(--ny-pale)!important;text-shadow:0 1px 3px #090419aa
 }
@@ -167,7 +167,7 @@ html[data-nyglass=Codex] .thread-scroll-container :is(th,td,li,p,h1,h2,h3,h4,str
 html[data-nyglass=Codex] .thread-scroll-container code:not(pre code){background:#211935ed!important;color:#ffe1ef!important}
 html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is([class*="rounded-"][class*="bg-"],[class*="bubble"]){background:#372f51ee!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff30}
 html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is(p,span,div):not(pre *,code *,[role=menu] *){color:#fff7fc!important}
-html[data-nyglass=Codex] .thread-scroll-container :is([class*="user-message"] [class*="bg-"],[class*="user-message"] [class*="surface"]):not(pre *,code *,[role=menu] *){background-color:#3a3055ed!important}
+html[data-nyglass=Codex] .thread-scroll-container :is(.bg-user-message,.bg-user-message [class*="bg-"],.bg-user-message [class*="surface"]):not(pre *,code *,[role=menu] *){background-color:#3a3055ed!important}
 html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]{
  --opacity:.46;--blur:28px;--round:22px;--bevel:.56;--edge:rgba(255,220,240,.34);
  --wash:linear-gradient(125deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 34%,transparent 68%,rgba(var(--frost),.14));
@@ -308,4 +308,102 @@ html[data-nyglass=Codex] [data-nyglass-panel=composer] :is([class*="ComposerDrop
 /* Codex title fade uses currentColor. Keep the native stops and scroll opacity. */
 html[data-nyglass=Codex] .shell-debug-panel-margins .pointer-events-none.top-0[class*="var(--app-shell-content-fade)"].text-surface {
  color: #2b2649 !important;
+}
+
+
+/* Codex liquid rim */
+html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]{
+ --opacity:.32;--bevel:.74;--edge:#ffeafa66;
+ --wash:radial-gradient(ellipse 44% 85% at 7% -24%,#fff5fd52,transparent 86%),
+ radial-gradient(ellipse 34% 80% at 96% 123%,#b6dcff54,transparent 90%),
+ linear-gradient(122deg,#fff9ff1c,transparent 42%,#e8caff0b 76%,#ffe2fa21);
+ backdrop-filter:blur(15px) saturate(160%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),
+ inset 1px 1px 4px #fff5ff36,inset -1px -1px 2px #badcff45,
+ inset 0 -5px 12px #b7aaff0e,0 10px 28px #08041f59,0 2px 5px #08041f30!important
+}
+html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]:focus-within{
+ --edge:#f6eaff99;--bevel:.96
+}
+html[data-nyglass=Codex] body .app-shell-left-panel .sidebar-navigation[data-nyglass-panel=sidebar]{
+ background:radial-gradient(ellipse 65% 42% at 110% 0%,#ffe5fb10,transparent),
+ linear-gradient(151deg,#fff1fb0d,transparent 42%,#a8caff0c),rgba(19,14,38,.07)!important;
+ backdrop-filter:blur(9px) saturate(132%)!important;
+ box-shadow:inset -1px 0 #fff2ff52,inset -4px 0 9px -5px #c7dfff42,5px 0 20px #0b05251c!important
+}
+html[data-nyglass=Codex] body [data-nyglass-panel=sidebar] :is([aria-current=page],[aria-selected=true],[data-active=true]){
+ background:linear-gradient(115deg,#f9edff35,#dad5ff13 58%,#b9d9ff24),#a394dc24!important;
+ box-shadow:inset 0 1px #fffaff55,inset 0 0 0 1px #efedff24,inset 0 -1px #badfff21!important
+}
+
+
+/* Keep a single wallpaper plane outside the rounded composer. */
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container :is([class^="footer-"],[class*=" footer-"]):has([class*="ComposerLayoutRoot-"],[data-nyglass-panel=composer]) {
+ background:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ &::before, &::after {
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+ }
+}
+
+/* Embedded messaging shares the shell's wallpaper with ordinary threads. */
+html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-embedded,
+html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-embedded :is(.thread-pane,.conversation-viewport,.messages-scroll,.message-list),
+html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-embedded [class*="background-"].pointer-events-none.bottom-0.from-surface {
+ background:transparent!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-embedded .conversation-viewport .messages-scroll{
+ background:linear-gradient(180deg,#110f240d,#100d2319)!important
+}
+
+/* Settings content can sit several wrappers below main. */
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="electron:bg-surface"]:has([class~="group/settings"],[class*="--settings-scroll-padding"]){
+ background:transparent!important;backdrop-filter:none!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(h1,h2,h3,label,.text-default,.text-secondary){
+ text-shadow:0 1px 3px #0904199c
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] > [class*="--settings-section-gap"] > :is(section,div,fieldset):not(:empty,.sticky,.absolute,.fixed){
+ position:relative;isolation:isolate
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] > [class*="--settings-section-gap"] > :is(section,div,fieldset):not(:empty,.sticky,.absolute,.fixed)::before{
+ content:"";position:absolute;inset:-12px -16px;pointer-events:none;z-index:-1;
+ background:linear-gradient(135deg,#ffffff0e,transparent 54%,#c6bcff09),rgba(20,16,41,.25);
+ border-radius:18px;backdrop-filter:blur(9px) saturate(122%);
+ box-shadow:inset 0 0 0 1px #f2edff20
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] .sticky.bg-surface{
+ background:rgba(29,24,52,.68)!important;backdrop-filter:blur(22px) saturate(135%)!important;
+ border-radius:12px;box-shadow:inset 0 1px #fff3!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] .sticky.bg-surface::after{background:none!important}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(aside.bg-surface,[class*="--settings-row-padding-inline"].rounded-2xl){
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(button[role=combobox],button[aria-haspopup],select,input:not([type=checkbox],[type=range],[type=radio]),textarea,[role=tablist],kbd):not([disabled],[aria-disabled=true]){
+ background:linear-gradient(125deg,#fff1ff18,transparent),rgba(41,33,68,.48)!important;
+ border-color:#f4ecff32!important;box-shadow:none!important
+}
+
+/* One contour per settings group. Retain native keyboard focus. */
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] {
+ --color-border:rgba(244,236,255,.115)
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(section,fieldset) :is([class*="--settings-row-padding-inline"],[class*="after:inset-x-4"].flex-col):not(button){
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(button,input,select,textarea):focus-visible{
+ outline:2px solid #dccfff!important;outline-offset:2px
+}
+
+/* Shared tint under the conversation and the native new-tab panel. */
+html[data-nyglass=Codex] .shell-debug-panel-margins:has(.thread-scroll-container) [class^="backing-"].pointer-events-none.inset-y-0.end-0::before{
+ background-color:rgba(25,20,44,.74)!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container,
+html[data-nyglass=Codex] .shell-debug-panel-margins [class*="--app-shell-panel-background"] [class~="@container-size"].bg-surface.px-panel.overflow-y-auto.select-none{
+ background:transparent!important
 }

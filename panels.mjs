@@ -51,7 +51,9 @@ export function applyTheme(app,css){
    for(const e of document.querySelectorAll('[contenteditable=true],textarea')){
     if(e.closest('dialog,pre,code,[role=dialog],.monaco-editor,.xterm,[data-nyglass-panel]'))continue
     const exact=e.closest('[class*="ComposerLayoutRoot-"]')
+    if(e.closest('[class~="group/settings"]'))continue
     if(exact){tag(exact,'composer');continue}
+    if(e.closest('[data-settings-panel]'))continue
     let card=null
     for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){
      const r=a.getBoundingClientRect()
@@ -70,6 +72,7 @@ export function applyTheme(app,css){
    }
   }
   for(const [type,sel] of panels)for(const el of document.querySelectorAll(sel)){
+   if(app==='Codex'&&type==='composer'&&el.closest('[class~="group/settings"]'))continue
    if(app==='Codex'&&!['sidebar','composer'].includes(type))continue
    if(el.closest(protectedUI+', [data-nyglass-panel]')||el.querySelector('.monaco-editor,.cm-editor,.xterm,iframe'))continue
    let box=el.getBoundingClientRect()
@@ -171,7 +174,32 @@ export function applyTheme(app,css){
  const entry=colors('[data-nyglass-panel=composer] [contenteditable=true]')
  const diff=original.filter(([e,b])=>e.isConnected&&measure(e).some((v,i)=>Math.abs(v-b[i])>.5)).slice(0,3).map(([e,b])=>[e.tagName,String(e.className).slice(0,32),b,measure(e)])
  const chain=(x,y)=>document.elementsFromPoint(x,y).filter(e=>e.tagName!=='WEBVIEW').map(e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return [String(e.className).slice(0,62),r.x|0,r.y|0,r.width|0,r.height|0,s.backgroundColor,s.backgroundImage.includes(source)?'photo':s.backgroundImage.slice(0,16),s.color,e.dataset.nyglassPanel]})
- const points=app==='Codex'?{left:chain(90,210),heading:chain(x,19),right:chain(innerWidth*.72,70),tab:chain(innerWidth*.74,23),middle:chain(x,innerHeight*.43)}:{keys:chain(1050,285),left:chain(240,220),middle:chain(innerWidth*.56,innerHeight*.43)}
+ const surfaces=()=>[...new Set([[90,210],[x,innerHeight*.43],[x,innerHeight-50],[innerWidth*.55,innerHeight-40]].flatMap(([u,v])=>document.elementsFromPoint(u,v)).concat([...document.querySelectorAll('.thread-scroll-container [class*="footer-"][class*="shiftWithTranscript-"]')]))].flatMap(e=>[null,'::before','::after'].flatMap(ps=>{
+ const s=getComputedStyle(e,ps)
+ if(ps&&s.content==='none'||e.clientWidth<240)return []
+ if(s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.backgroundImage==='none'&&s.backdropFilter==='none'&&s.boxShadow==='none')return []
+ return [[String(e.className).slice(0,92),ps,s.backgroundColor,s.backgroundImage.split('url(')[0].slice(0,145),s.backdropFilter,s.boxShadow.slice(0,64)]]
+ }))
+ const seam=()=>{
+ const card=[...document.querySelectorAll('[data-nyglass-panel=composer]')].find(e=>e.clientWidth)
+ const area=card?.closest('.thread-scroll-container')
+ if(!area)return []
+ const r=area.getBoundingClientRect(), c=card.getBoundingClientRect()
+ const rows=[]
+ for(const e of [area,...area.querySelectorAll('*')]){
+  if(e.clientWidth<r.width*.78)continue
+  const rect=e.getBoundingClientRect()
+  if(rect.bottom<c.y-3||rect.top>r.bottom)continue
+  for(const ps of [null,'::before','::after']){
+   const st=getComputedStyle(e,ps)
+   if(ps&&st.content==='none')continue
+   if(!String(e.className).includes('footer-')&&st.backgroundColor==='rgba(0, 0, 0, 0)'&&st.backgroundImage==='none'&&st.backdropFilter==='none'&&st.boxShadow==='none')continue
+   rows.push([String(e.className).slice(0,52),ps,Math.round(rect.top),st.backgroundColor,st.backgroundImage.split('url(')[0].slice(0,100),st.backdropFilter,st.boxShadow.slice(0,48)])
+  }
+ }
+ return rows
+ }
+ const points=app==='Codex'?{seam:seam(),surfaces:surfaces(),left:chain(90,210),heading:chain(x,19),right:chain(innerWidth*.72,70),tab:chain(innerWidth*.74,23),middle:chain(x,innerHeight*.43)}:{keys:chain(1050,285),left:chain(240,220),middle:chain(innerWidth*.56,innerHeight*.43)}
  const blocks=[...document.querySelectorAll("div,aside,section,main,nav,header,dialog,[role=dialog],[role=combobox]")].filter(e=>e.clientWidth>110&&e.clientHeight>23&&e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>0&&getComputedStyle(e).backgroundColor!=="rgba(0, 0, 0, 0)").slice(-24).map(col)
  const hints=[...document.querySelectorAll('.surface-composer .pointer-events-none.absolute.select-none.overflow-hidden.top-2,kbd,[class*="shortcut" i],[class*="placeholder" i],[data-placeholder],[contenteditable=true],.ProseMirror p,input[placeholder],[role=listbox],[role=option]')].filter(e=>e.clientWidth&&e.getBoundingClientRect().bottom>0&&e.getBoundingClientRect().top<innerHeight).slice(-22).map(e=>[col(e),...['::before','::after','::placeholder'].map(p=>{let s=getComputedStyle(e,p);return s.content==='none'&&p!=='::placeholder'?null:[s.color,s.opacity]}),getComputedStyle(e).opacity,e.closest('[data-nyglass-panel]')?.dataset.nyglassPanel])
  const dim=[...new Set([...document.querySelectorAll('span,div,button,kbd,p,svg')].filter(e=>{if(!e.childElementCount||e.tagName==='svg'){let r=e.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&!e.closest('pre,code,.monaco-editor,.cm-editor,.xterm')){const st=getComputedStyle(e);return parseFloat(st.opacity)<.7||Number(st.color.match(/^rgb[a]?\((\d+)/)?.[1])<130}}}).map(e=>String(e.className).slice(0,79)+'|'+getComputedStyle(e).color+'|'+getComputedStyle(e).opacity))].slice(-18)
