@@ -16,10 +16,11 @@ function inspect(){
 }
 export async function watch(send,id,origin){
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},id);if(r?.exceptionDetails)throw Error(r.exceptionDetails.exception?.description?.slice(0,140)||'evaluation failed');return r?.result?.value}
- let last=0,stamp=0
+ let last=0,stamp=0,first=true
  for(;;){
   try{
-   await wait(1800)
+   if(!first)await wait(1800)
+   first=false
    if(!await evaluate((codex?'(location.protocol==="app:"||location.protocol==="codex:"||location.protocol==="chatgpt:"||location.protocol==="app-shell:"||location.protocol==="codex-app:") && ':'')+'location.origin==='+JSON.stringify(origin)+' && !!document.body && document.body.clientWidth>100'))continue
    const rev=Math.max(...['glass.css','panels.mjs'].map(f=>statSync(f).mtimeMs))
    if(last!==rev||!await evaluate('!!document.documentElement.dataset.nyglass')){
@@ -76,6 +77,6 @@ if(codex){
     else await send('Target.detachFromTarget',{sessionId:sid})
    }
   }catch(e){if(i<4)console.error(e.message)}
-  await wait(i<24?1500:12000)
+  await wait(i<30?400:4000)
  }
 }

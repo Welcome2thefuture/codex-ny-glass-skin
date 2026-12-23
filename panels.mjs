@@ -77,13 +77,22 @@ export function applyTheme(app,css){
    el.dataset.nyglassPanel=type
   }
   if(app==='Antigravity'){
+   for(const e of document.body.querySelectorAll('button,[role="button"],span,div.truncate,svg')){
+    if(e.closest(protectedUI)||e.dataset.nyTop!==undefined)continue
+    let rect=e.getBoundingClientRect()
+    if(rect.top>=0&&rect.bottom<=48&&rect.height>0&&rect.width>0){
+     e.dataset.nyTop=''
+     if(e.tagName==='BUTTON'||e.getAttribute('role')==='button'){
+      for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+       if(p.matches('[data-nyglass-panel]')||p.closest(protectedUI))break
+       const pr=p.getBoundingClientRect()
+       if(pr.height>0&&pr.height<=64&&pr.top>=0&&pr.bottom<=68)p.dataset.nyTopWrap=''
+      }
+     }
+    }
+   }
    const shell=document.querySelector('.agy-inset-shell')
    if(shell){
-    for(const e of shell.querySelectorAll('button,span,div.truncate,svg')){
-     if(e.closest(protectedUI)||e.dataset.nyTop)continue
-     let rect=e.getBoundingClientRect()
-     if(rect.top>=0&&rect.bottom<=41&&rect.height>0&&rect.width>0)e.dataset.nyTop=''
-    }
     for(const e of shell.querySelectorAll('[class*="gradient"],[class*="pointer-events-none"],[style*="linear-gradient"]')){
      if(e.clientWidth>innerWidth*.4&&e.clientHeight<120&&getComputedStyle(e).backgroundImage.includes('gradient'))e.dataset.nyFade=''
     }
@@ -117,8 +126,8 @@ export function applyTheme(app,css){
  function undo(){
   delete window.__nyGlassRestore
   cancelAnimationFrame(rafId);observer?.disconnect();style.remove();delete root.dataset.nyglass
-  for(const e of document.querySelectorAll('[data-ny-bar],[data-nyglass-panel],[data-nyclear],[data-ny-type],[data-ny-top],[data-ny-fade],[data-ny-active],[data-ny-codex-glass],[data-ny-agy-glass]')){
-   delete e.dataset.nyBar;delete e.dataset.nyglassPanel;delete e.dataset.nyclear;delete e.dataset.nyType;delete e.dataset.nyTop;delete e.dataset.nyFade;delete e.dataset.nyActive;delete e.dataset.nyCodexGlass;delete e.dataset.nyAgyGlass
+  for(const e of document.querySelectorAll('[data-ny-bar],[data-nyglass-panel],[data-nyclear],[data-ny-type],[data-ny-top],[data-ny-top-wrap],[data-ny-fade],[data-ny-active],[data-ny-codex-glass],[data-ny-agy-glass]')){
+   delete e.dataset.nyBar;delete e.dataset.nyglassPanel;delete e.dataset.nyclear;delete e.dataset.nyType;delete e.dataset.nyTop;delete e.dataset.nyTopWrap;delete e.dataset.nyFade;delete e.dataset.nyActive;delete e.dataset.nyCodexGlass;delete e.dataset.nyAgyGlass
   }
   URL.revokeObjectURL(source);return false
  }
