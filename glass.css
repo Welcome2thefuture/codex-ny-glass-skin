@@ -141,8 +141,8 @@ html[data-nyglass=Codex] [class*="electron:bg-surface"] :is([role="radiogroup"],
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins{
  background:#1b172f var(--ny-sky) center/cover no-repeat!important;
- background-image:var(--ny-sky),var(--ny-scene)!important;
- background-size:cover,cover!important;background-position:center,center!important;
+ background-image:var(--ny-scene)!important;
+ background-size:cover!important;background-position:center!important;
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins:has(.thread-scroll-container) main:has(.thread-scroll-container),
 html[data-nyglass=Codex] .shell-debug-panel-margins main:has([class*="ComposerLayoutRoot-"]),
@@ -155,19 +155,22 @@ html[data-nyglass=Codex] .sidebar-navigation[data-nyglass-panel=sidebar]{
 html[data-nyglass=Codex] .sidebar-navigation :is(nav,.sidebar-foreground){background:transparent!important}
 html[data-nyglass=Codex] .sidebar-navigation :is(.sidebar-item,a,button):hover{background-color:#fff2!important}
 html[data-nyglass=Codex] .sidebar-navigation :is([aria-current=page],[aria-selected=true],[data-active=true]){background:#b0a0dc42!important}
-html[data-nyglass=Codex] .thread-scroll-container{background:linear-gradient(180deg,#110f240d,#100d2319)!important;color:var(--ny-pale)!important}
+html[data-nyglass=Codex] .thread-scroll-container{background:transparent!important;color:var(--ny-pale)!important}
 html[data-nyglass=Codex] .thread-scroll-container :is(.markdown,[class*="markdown-body"],[class*="activity-header"],[class*="Paragraph-"],table):not(pre *,[data-nyglass-panel] *,[class*="user-message"] *){
  color:var(--ny-pale)!important;text-shadow:0 1px 3px #090419aa
 }
-html[data-nyglass=Codex] .thread-scroll-container :is(.markdown,table):not(pre *,[data-nyglass-panel] *,[class*="user-message"] *){
+html[data-nyglass=Codex] .thread-scroll-container .markdown:not(pre *,[data-nyglass-panel] *,.bg-user-message *,[class*="MarkdownRoot-"],[class*="MarkdownRoot-"] *){
  background:rgba(17,14,38,.39)!important;box-shadow:0 0 0 6px rgba(17,14,38,.39);border-radius:8px
+}
+html[data-nyglass=Codex] .thread-scroll-container table:not(pre *,[data-nyglass-panel] *,.bg-user-message *){
+ background:rgba(19,14,38,.28)!important;box-shadow:inset 0 0 0 1px rgba(255,234,250,.14);border-radius:10px
 }
 html[data-nyglass=Codex] .thread-scroll-container :is(th,td){border-color:#fff3!important}
 html[data-nyglass=Codex] .thread-scroll-container :is(th,td,li,p,h1,h2,h3,h4,strong,blockquote):not([class*="user-message"] *,[data-nyglass-panel] *,[role=dialog] *,[role=menu] *,pre *,code *,[class*=warning],[class*=error],[class*=danger]){color:var(--ny-pale)!important}
 html[data-nyglass=Codex] .thread-scroll-container code:not(pre code){background:#211935ed!important;color:#ffe1ef!important}
-html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is([class*="rounded-"][class*="bg-"],[class*="bubble"]){background:#372f51ee!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff30}
+html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is([class*="rounded-"][class*="bg-"],[class*="bubble"]):not(.bg-user-message){background:#372f51ee!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff19}
 html[data-nyglass=Codex] .thread-scroll-container [class*="user-message"] :is(p,span,div):not(pre *,code *,[role=menu] *){color:#fff7fc!important}
-html[data-nyglass=Codex] .thread-scroll-container :is(.bg-user-message,.bg-user-message [class*="bg-"],.bg-user-message [class*="surface"]):not(pre *,code *,[role=menu] *){background-color:#3a3055ed!important}
+html[data-nyglass=Codex] .thread-scroll-container :is(.bg-user-message [class*="bg-"],.bg-user-message [class*="surface"]):not(pre *,code *,[role=menu] *){background-color:#3a3055ed!important}
 html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]{
  --opacity:.46;--blur:28px;--round:22px;--bevel:.56;--edge:rgba(255,220,240,.34);
  --wash:linear-gradient(125deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 34%,transparent 68%,rgba(var(--frost),.14));
@@ -181,7 +184,7 @@ html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar]{color:var(--ny
 html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar]:is(button,[role=tab]):hover{background-color:#fff2!important}
 html[data-nyglass=Codex] .shell-debug-panel-margins [data-ny-bar][aria-selected=true]{background:#28203f99!important}
 html[data-nyglass=Codex] .shell-debug-panel-margins [class*="border-b"]:has(>div>[class*="browser-toolbar"]){background:#1d193752!important}
-html[data-nyglass=Codex] [class*="browser-toolbar"] [class*="controlSurface-"]{background:#15173069!important;box-shadow:inset 0 0 0 1px #ffffff30!important}
+html[data-nyglass=Codex] [class*="browser-toolbar"] [class*="controlSurface-"]{background:#15173069!important;box-shadow:inset 0 0 0 1px #ffffff19!important}
 html[data-nyglass=Codex] [class*="browser-toolbar"] :is(input,button,svg,[class*="addressText-"]){color:#fbf8ff!important}
 html[data-nyglass=Codex] .shell-debug-panel-margins [data-nyglass-panel=composer] button :is([class*="caution"],[class*="warning"],[class*="orange"],[class*="amber"],[class*="danger"],[class*="critical"]) svg,
 html[data-nyglass=Codex] .shell-debug-panel-margins [data-nyglass-panel=composer] button svg:is([class*="caution"],[class*="warning"],[class*="orange"],[class*="amber"],[class*="danger"],[class*="critical"]){color:#ffcd87!important}
@@ -296,8 +299,8 @@ html[data-nyglass=Codex] :is([class*="ModelPickerDropdownContent-"],.command-men
 html[data-nyglass=Codex] .thread-scroll-container [class*="extension:border"].rounded-2xl{
  background:linear-gradient(130deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 34%,transparent 68%,rgba(var(--frost),.12)),rgba(var(--ink),.46)!important;
  backdrop-filter:blur(24px) saturate(160%)!important;
- border-color:rgba(255,239,249,.26)!important;color:var(--ny-pale)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,239,249,.22),inset 0 -1px 1px #ffffff0f,0 12px 32px rgba(6,4,20,.4)!important
+ border-color:rgba(255,239,249,.13)!important;color:var(--ny-pale)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,239,249,.10),inset 0 -1px 1px #ffffff0f,0 12px 32px rgba(6,4,20,.4)!important
 }
 html[data-nyglass=Codex] .thread-scroll-container [class*="extension:border"].rounded-2xl :is(span,div,a,button,svg):not([class*="danger"],[class*="warning"],[class*="error"]){color:var(--ny-pale)!important}
 html[data-nyglass=Codex] .sidebar-navigation [class*="face-"].rounded-full{background:rgba(58,44,79,.65)!important;color:#f6f1ff!important;box-shadow:none!important;border:none!important}
@@ -312,28 +315,55 @@ html[data-nyglass=Codex] .shell-debug-panel-margins .pointer-events-none.top-0[c
 
 
 /* Codex liquid rim */
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container .bg-user-message{
+ text-shadow:0 1px 3px #0e0925d9,0 1px 6px #0e092575
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container .bg-user-message,
 html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]{
- --opacity:.32;--bevel:.74;--edge:#ffeafa66;
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;
+ --opacity:.32;--bevel:.21;--edge:#ffeafa26;
  --wash:radial-gradient(ellipse 44% 85% at 7% -24%,#fff5fd52,transparent 86%),
  radial-gradient(ellipse 34% 80% at 96% 123%,#b6dcff54,transparent 90%),
  linear-gradient(122deg,#fff9ff1c,transparent 42%,#e8caff0b 76%,#ffe2fa21);
  backdrop-filter:blur(15px) saturate(160%)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),
- inset 1px 1px 4px #fff5ff36,inset -1px -1px 2px #badcff45,
+ inset 1px 1px 4px #fff5ff16,inset -1px -1px 2px #badcff1b,
  inset 0 -5px 12px #b7aaff0e,0 10px 28px #08041f59,0 2px 5px #08041f30!important
 }
 html[data-nyglass=Codex] [data-nyglass-panel=composer][class*="ComposerLayoutRoot-"]:focus-within{
- --edge:#f6eaff99;--bevel:.96
+ --edge:#f6eaff3d;--bevel:.34;outline:1px solid rgba(var(--frost),.075);outline-offset:0
+}
+/* Codex assistant replies: match liquid rim glass without shifting layout geometry. */
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container [class*="MarkdownRoot-"]:not(:empty,.bg-user-message,.bg-user-message *,[class~="group/user-message"] *,[data-nyglass-panel] *,[class*="MarkdownRoot-"] [class*="MarkdownRoot-"],dialog *,[role="dialog"] *,[role="menu"] *){
+ position:relative!important;isolation:isolate;z-index:0;
+ background:transparent!important;box-shadow:none!important;
+ text-shadow:0 1px 3px #0e0925d9,0 1px 6px #0e092575
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container [class*="MarkdownRoot-"]:not(:empty,.bg-user-message,.bg-user-message *,[class~="group/user-message"] *,[data-nyglass-panel] *,[class*="MarkdownRoot-"] [class*="MarkdownRoot-"],dialog *,[role="dialog"] *,[role="menu"] *)::before{
+ content:"";position:absolute;inset:-10px -14px;border-radius:20px;pointer-events:none;z-index:-1;
+ --opacity:.30;--bevel:.24;--edge:#ffeafa2c;
+ --wash:radial-gradient(ellipse 44% 85% at 7% -24%,#fff5fd52,transparent 86%),
+ radial-gradient(ellipse 34% 80% at 96% 123%,#b6dcff54,transparent 90%),
+ linear-gradient(122deg,#fff9ff1c,transparent 42%,#e8caff0b 76%,#ffe2fa21);
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;
+ backdrop-filter:blur(15px) saturate(160%)!important;
+ -webkit-backdrop-filter:blur(15px) saturate(160%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),
+ inset 1px 1px 4px #fff5ff16,inset -1px -1px 2px #badcff1b,
+ inset 0 -5px 12px #b7aaff0e,0 10px 28px #08041f59,0 2px 5px #08041f30!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container [class*="MarkdownRoot-"] pre{
+ position:relative;z-index:1;border-radius:12px
 }
 html[data-nyglass=Codex] body .app-shell-left-panel .sidebar-navigation[data-nyglass-panel=sidebar]{
  background:radial-gradient(ellipse 65% 42% at 110% 0%,#ffe5fb10,transparent),
  linear-gradient(151deg,#fff1fb0d,transparent 42%,#a8caff0c),rgba(19,14,38,.07)!important;
  backdrop-filter:blur(9px) saturate(132%)!important;
- box-shadow:inset -1px 0 #fff2ff52,inset -4px 0 9px -5px #c7dfff42,5px 0 20px #0b05251c!important
+ box-shadow:inset -1px 0 #fff2ff24,inset -4px 0 9px -5px #c7dfff21,5px 0 20px #0b05251c!important
 }
 html[data-nyglass=Codex] body [data-nyglass-panel=sidebar] :is([aria-current=page],[aria-selected=true],[data-active=true]){
  background:linear-gradient(115deg,#f9edff35,#dad5ff13 58%,#b9d9ff24),#a394dc24!important;
- box-shadow:inset 0 1px #fffaff55,inset 0 0 0 1px #efedff24,inset 0 -1px #badfff21!important
+ box-shadow:inset 0 1px #fffaff23,inset 0 0 0 1px #efedff13,inset 0 -1px #badfff10!important
 }
 
 
@@ -356,7 +386,7 @@ html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-em
  background:transparent!important
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-embedded .conversation-viewport .messages-scroll{
- background:linear-gradient(180deg,#110f240d,#100d2319)!important
+ background:transparent!important
 }
 
 /* Settings content can sit several wrappers below main. */
@@ -373,11 +403,11 @@ html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings
  content:"";position:absolute;inset:-12px -16px;pointer-events:none;z-index:-1;
  background:linear-gradient(135deg,#ffffff0e,transparent 54%,#c6bcff09),rgba(20,16,41,.25);
  border-radius:18px;backdrop-filter:blur(9px) saturate(122%);
- box-shadow:inset 0 0 0 1px #f2edff20
+ box-shadow:inset 0 0 0 1px #f2edff13
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] .sticky.bg-surface{
  background:rgba(29,24,52,.68)!important;backdrop-filter:blur(22px) saturate(135%)!important;
- border-radius:12px;box-shadow:inset 0 1px #fff3!important
+ border-radius:12px;box-shadow:inset 0 1px #ffffff19!important
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] .sticky.bg-surface::after{background:none!important}
 html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(aside.bg-surface,[class*="--settings-row-padding-inline"].rounded-2xl){
@@ -385,7 +415,7 @@ html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings"] :is(button[role=combobox],button[aria-haspopup],select,input:not([type=checkbox],[type=range],[type=radio]),textarea,[role=tablist],kbd):not([disabled],[aria-disabled=true]){
  background:linear-gradient(125deg,#fff1ff18,transparent),rgba(41,33,68,.48)!important;
- border-color:#f4ecff32!important;box-shadow:none!important
+ border-color:#f4ecff21!important;box-shadow:none!important
 }
 
 /* One contour per settings group. Retain native keyboard focus. */
@@ -399,11 +429,62 @@ html[data-nyglass=Codex] .shell-debug-panel-margins main [class~="group/settings
  outline:2px solid #dccfff!important;outline-offset:2px
 }
 
-/* Shared tint under the conversation and the native new-tab panel. */
-html[data-nyglass=Codex] .shell-debug-panel-margins:has(.thread-scroll-container) [class^="backing-"].pointer-events-none.inset-y-0.end-0::before{
- background-color:rgba(25,20,44,.74)!important
+/* Keep a smooth, clean tint strictly inside the left navigation (no ::after overhang band). */
+html[data-nyglass=Codex] .shell-debug-panel-margins .app-shell-left-panel{
+ background-image:linear-gradient(180deg,rgba(21,19,47,.38),rgba(32,20,52,.42) 40%,rgba(12,13,37,.46))!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins .app-shell-left-panel::after{
+ background:transparent!important;background-image:none!important;box-shadow:none!important
+}
+/* Keep Home/New Chat composer body transparent so outer liquid glass shows through cleanly. */
+html[data-nyglass=Codex] [data-nyglass-panel=composer] [class*="HomeDefaultSurface-"]{
+ background:transparent!important;box-shadow:none!important
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins main :is(h1,.thread-scroll-container .markdown,.messages-scroll .message-list):not(pre *,code *){
+ text-shadow:0 1px 3px #060319ed,0 1px 9px #040115a6
+}
+html[data-nyglass=Codex] .shell-debug-panel-margins [class^="backing-"].pointer-events-none.inset-y-0.end-0::before{
+ background:transparent!important;backdrop-filter:none!important
 }
 html[data-nyglass=Codex] .shell-debug-panel-margins .thread-scroll-container,
 html[data-nyglass=Codex] .shell-debug-panel-margins [class*="--app-shell-panel-background"] [class~="@container-size"].bg-surface.px-panel.overflow-y-auto.select-none{
  background:transparent!important
+}
+/* Active conversation scrim: keep New Chat fully transparent, add soft twilight opacity during active chats/replies (matching Antigravity). */
+html[data-nyglass=Codex] .shell-debug-panel-margins [class~="group/thread-scroll-layout"]:has(.thread-scroll-container :is(.bg-user-message,[class*="MarkdownRoot-"],[class*="activity-header"],[class*="turn-"])){
+ background:linear-gradient(180deg,rgba(19,14,38,.54),rgba(24,15,42,.44) 48%,rgba(12,10,29,.38))!important
+}
+
+/* Antigravity queued messages card: match the bottom composer glass surface. */
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"]{
+ --opacity:.8;--blur:28px;--bevel:.54;
+ --wash:linear-gradient(125deg,rgba(255,255,255,.14),rgba(255,255,255,.022) 32%,transparent 67%,rgba(var(--frost),.09));
+ --foreground:#f6f8ff;--muted-foreground:#d9e4f4;--secondary-foreground:#e4f1ff;--card-foreground:#f6f8ff;--border:#ffffff30;
+ background:var(--wash),rgba(var(--ink),var(--opacity))!important;
+ border-color:transparent!important;
+ border-radius:20px!important;
+ backdrop-filter:blur(var(--blur)) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,var(--bevel)),inset 0 0 0 1px var(--edge),inset 0 -1px 1px #ffffff0d,0 9px 28px #03061730!important;
+ color:#f6f8ff!important;
+ text-shadow:0 1px 4px #030c20ad
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] [data-testid="queued-messages-title"]{
+ color:#fafaff!important
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] [data-testid="queued-messages-count"]{
+ background:rgba(183,224,255,.18)!important;
+ color:#f6faff!important;
+ box-shadow:inset 0 0 0 1px rgba(215,243,255,.28)!important
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] [data-testid="queued-messages-status"]{
+ color:#d8eaff!important;opacity:1!important
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] :is(button,a,span,div,p,svg):not([data-testid="queued-messages-status"],[data-testid="queued-messages-count"],pre *,code *,[class*="destructive"],[class*="error"],[class*="warning"]){
+ color:#f6f8ff!important
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] [data-queued-msg-id]:hover{
+ background-color:rgba(183,224,255,.1)!important
+}
+html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] button:hover{
+ background-color:#ffffff24!important
 }

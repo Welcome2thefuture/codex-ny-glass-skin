@@ -1,11 +1,15 @@
 import {readFileSync,writeFileSync,statSync} from 'node:fs'
+import {homedir} from 'node:os'
+import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const app=process.argv[2],codex=app==='Codex',log='./logs/'+app
+const app=process.argv[2],codex=app==='Codex',agyZh=app==='AntigravityZh',themeApp=codex?'Codex':'Antigravity',log='./logs/'+app
 const photo=readFileSync(codex?'Codex.png':'Antigravity.jpg').toString('base64')
-const running=()=>spawnSync('/bin/ps',['-axo','comm='],{encoding:'utf8'}).stdout.split('\n').some(x=>x.trim()===(codex?'/Applications/ChatGPT.app/Contents/MacOS/ChatGPT':'/Applications/Antigravity.app/Contents/MacOS/Antigravity'))
+const agyZhExe=join(homedir(),'Applications/Antigravity 中文.app/Contents/MacOS/Antigravity')
+const targetExe=codex?'/Applications/ChatGPT.app/Contents/MacOS/ChatGPT':(agyZh?agyZhExe:'/Applications/Antigravity.app/Contents/MacOS/Antigravity')
+const running=()=>spawnSync('/bin/ps',['-axo','comm='],{encoding:'utf8',env:{...process.env,LC_ALL:'en_US.UTF-8',LANG:'en_US.UTF-8'}}).stdout.split('\n').some(x=>x.trim()===targetExe)
 if(running()){console.log('应用仍在运行，保留原会话');process.exit(1)}
 function inspect(){
  const q=s=>[...document.querySelectorAll(s)]
@@ -32,7 +36,7 @@ export async function watch(send,id,origin){
     last=rev;stamp=Date.now()
     const {applyTheme}=await import('./panels.mjs?rev='+rev)
     const css=readFileSync('glass.css','utf8').replace('var(--ny-photo)','url(data:image/'+(codex?'png':'jpeg')+';base64,'+photo+')')
-    const ok=await evaluate('('+applyTheme+')('+JSON.stringify(app)+','+JSON.stringify(css)+')')
+    const ok=await evaluate('('+applyTheme+')('+JSON.stringify(themeApp)+','+JSON.stringify(css)+')')
     await wait(1100)
     const info=await evaluate('('+inspect+')()')
     if(codex){
@@ -43,20 +47,20 @@ export async function watch(send,id,origin){
      writeFileSync('Codex实机验收.txt',result)
     }
     writeFileSync(log+'.json',JSON.stringify(info))
-    console.log(new Date(),app,ok,info.root,info.panel.map(r=>r.at(-1)),info.buttons,info.zh)
+    console.log(new Date(),themeApp,ok,info.root,info.panel.map(r=>r.at(-1)),info.buttons,info.zh)
    }
   }catch(e){console.error(e.message);if(/closed|disconnect|session with given/i.test(e.message))return;await wait(3000)}
  }
 }
-if(!codex){
+if(!codex&&!agyZh){
  globalThis.nyGlassReady=watch
  const {launchMacLocalization}=await import('./localized.cjs')
  await launchMacLocalization('/Applications/Antigravity.app',{isRunning:running,args:['--lang=zh-CN']})
 }
-if(codex){
+if(codex||agyZh){
  const {spawn}=await import('node:child_process')
  const {default:connect}=await import('./pipe.cjs')
- const child=spawn('/Applications/ChatGPT.app/Contents/MacOS/ChatGPT',['--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']})
+ const child=spawn(targetExe,codex?['--remote-debugging-pipe']:['--remote-debugging-pipe','--lang=zh-CN'],{stdio:['ignore','ignore','ignore','pipe','pipe']})
  child.on('exit',code=>{console.log('客户端已退出',code);process.exit()})
  const {send,events}=connect(child.stdio[3],child.stdio[4])
  const active=new Set()
@@ -67,9 +71,11 @@ if(codex){
    for(const t of targetInfos){
     if(t.type!=='page'||active.has(t.targetId))continue
     if(i<5)console.log('Page scheme',t.url.split(':')[0])
-    if(!/^(app|codex|chatgpt|app-shell|codex-app):\/\//.test(t.url))continue
+    if(codex&&!/^(app|codex|chatgpt|app-shell|codex-app):\/\//.test(t.url))continue
+    if(agyZh&&!/^https?:\/\/127\.0\.0\.1:\d+\//.test(t.url))continue
     const {sessionId:sid}=await send('Target.attachToTarget',{targetId:t.targetId,flatten:true})
-    const ok=await send('Runtime.evaluate',{expression:'!!document.querySelector(".sidebar-navigation,.sidebar-item,.ProseMirror,.composer-surface-chrome,[data-codex-composer-request],[data-chatgpt-conversation-turn],[data-message-author-role]") && innerWidth>360',returnByValue:true},sid)
+    const probeExpr=codex?'!!document.querySelector(".sidebar-navigation,.sidebar-item,.ProseMirror,.composer-surface-chrome,[data-codex-composer-request],[data-chatgpt-conversation-turn],[data-message-author-role]") && innerWidth>360':'typeof window.electronNative?.minimize==="function" && typeof window.extensions?.sendAuthorities==="function" && innerWidth>360'
+    const ok=await send('Runtime.evaluate',{expression:probeExpr,returnByValue:true},sid)
     if(ok.result.value){
      const loc=await send('Runtime.evaluate',{expression:'location.origin',returnByValue:true},sid)
      active.add(t.targetId);void watch(send,sid,loc.result.value)
