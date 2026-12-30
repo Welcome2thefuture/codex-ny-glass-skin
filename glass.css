@@ -493,6 +493,54 @@ html[data-nyglass=Codex] .shell-debug-panel-margins .messaging-root.messaging-em
  background:linear-gradient(180deg,rgba(19,14,38,.54),rgba(24,15,42,.44) 48%,rgba(12,10,29,.38))!important
 }
 
+/* Codex Profile & Edit Profile: fix light-mode white cards and inline inputs on dark Liquid Glass (zero layout shift). */
+html[data-nyglass=Codex],
+html[data-nyglass=Codex] :is([data-theme],[role="dialog"]){
+ --color-background-panel:rgba(36,29,60,.68)!important;
+ --color-background-primary-soft-alpha:rgba(48,40,74,.62)!important;
+ --color-background-secondary-soft:rgba(48,40,74,.62)!important;
+ --color-background-neutral-soft-alpha:rgba(48,40,74,.56)!important;
+ --color-background-primary-ghost-hover:rgba(255,255,255,.10)!important;
+}
+html[data-nyglass=Codex] :is([class*="section-"] > [class*="surface-"],.surface-QuDOuv){
+ background:rgba(36,29,60,.68)!important;
+ border-color:rgba(255,239,249,.18)!important;
+ color:#fcf9ff!important;
+}
+html[data-nyglass=Codex] :is([class*="section-"] > [class*="surface-"],.surface-QuDOuv) :is(button,label,span,p,div,svg,[class*="optionText-"]):not(button[role="switch"],button[role="switch"] *,pre *,code *,[class*="danger"],[class*="error"]){
+ color:#fcf9ff!important;
+}
+html[data-nyglass=Codex] :is([class*="section-"] > [class*="surface-"],.surface-QuDOuv) :is(button:not([role="switch"]),[class*="photoShape-"]):hover:enabled{
+ background-color:rgba(255,255,255,.10)!important;
+}
+html[data-nyglass=Codex] :is([class*="section-"] > [class*="surface-"],.surface-QuDOuv) > :not(input):not(:last-child)::after{
+ background:rgba(255,239,249,.14)!important;
+}
+html[data-nyglass=Codex] [class*="options-"] > :not(:first-child){
+ border-top-color:rgba(255,239,249,.14)!important;
+}
+html[data-nyglass=Codex] [class*="selectedIcon-"]{
+ background:#241d3c!important;
+ color:#fcf9ff!important;
+ box-shadow:0 0 0 1px rgba(255,239,249,.28)!important;
+}
+html[data-nyglass=Codex] [class*="inlineInput-"]{
+ background:rgba(48,40,74,.68)!important;
+ color:#fcf9ff!important;
+ caret-color:#fff!important;
+ box-shadow:inset 0 0 0 1px rgba(255,239,249,.22)!important;
+}
+html[data-nyglass=Codex] [class*="inlineInput-"]:hover:enabled,
+html[data-nyglass=Codex] [class*="inlineInput-"]:focus{
+ background:rgba(64,53,98,.78)!important;
+ box-shadow:inset 0 0 0 1px rgba(212,186,255,.52)!important;
+}
+html[data-nyglass=Codex] [class*="inlineInput-"]::placeholder{
+ color:#d5cef0!important;
+ -webkit-text-fill-color:#d5cef0!important;
+ opacity:1!important;
+}
+
 /* Antigravity queued messages card: match the bottom composer glass surface. */
 html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"]{
  --opacity:.8;--blur:28px;--bevel:.54;
@@ -525,4 +573,26 @@ html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] [data-queu
 }
 html[data-nyglass="Antigravity"] [data-testid="queued-messages-card"] button:hover{
  background-color:#ffffff24!important
+}
+
+/* Antigravity local file preview chip/link highlight (lavender pill + distinct italic style, zero layout shift) */
+html[data-nyglass="Antigravity"] :is(bdi.context-scope-mention > button.inline-pill, button.inline-pill[data-uri^="file:"]) {
+ background: linear-gradient(135deg, rgba(186, 156, 255, 0.36), rgba(147, 112, 235, 0.30))!important;
+ box-shadow: inset 0 1px 0 rgba(238, 228, 255, 0.42), inset 0 0 0 1px rgba(206, 182, 255, 0.62), 0 1px 6px rgba(139, 92, 246, 0.22)!important;
+ color: #f5ebff!important;
+ font-style: italic!important;
+ text-decoration: underline dotted rgba(221, 202, 255, 0.72)!important;
+ text-underline-offset: 3px!important;
+ text-shadow: 0 0 8px rgba(196, 165, 255, 0.35)!important;
+}
+html[data-nyglass="Antigravity"] :is(bdi.context-scope-mention > button.inline-pill, button.inline-pill[data-uri^="file:"]) :is(span, div) {
+ color: #f5ebff!important;
+ font-style: italic!important;
+}
+html[data-nyglass="Antigravity"] :is(bdi.context-scope-mention > button.inline-pill, button.inline-pill[data-uri^="file:"]) svg {
+ color: #dfcaff!important;
+}
+html[data-nyglass="Antigravity"] :is(bdi.context-scope-mention > button.inline-pill, button.inline-pill[data-uri^="file:"]):hover {
+ background: linear-gradient(135deg, rgba(202, 174, 255, 0.50), rgba(162, 128, 248, 0.44))!important;
+ box-shadow: inset 0 1px 0 rgba(246, 240, 255, 0.54), inset 0 0 0 1px rgba(224, 204, 255, 0.84), 0 2px 10px rgba(139, 92, 246, 0.34)!important;
 }

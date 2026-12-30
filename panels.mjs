@@ -162,7 +162,7 @@ export function applyTheme(app,css){
    for(let retry=0;retry<12;retry++){
     if(!root.dataset.nyglass)return false
     const visible=Array.from(document.querySelectorAll('[data-nyglass-panel]')).filter(x=>x.clientWidth>0&&getComputedStyle(x).backdropFilter.includes('blur('))
-    if(img.naturalWidth===(app==='Codex'?5874:2275)&&getComputedStyle(root).backgroundImage.includes(source)&&visible.length){
+    if(img.naturalWidth>=1000&&getComputedStyle(root).backgroundImage.includes(source)&&visible.length){
  const x=app==='Codex'?([...document.querySelectorAll('.thread-scroll-container')].find(e=>e.clientWidth)?.getBoundingClientRect().x??0)+65:innerWidth*.62
  const col=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return [e.tagName,String(e.className).slice(0,40),r.width|0,r.height|0,s.color,s.backgroundColor,s.backgroundImage==='none'?'':'bg'].join('|')}
  const sample=(x,y)=>document.elementsFromPoint(x,y).filter((e,i)=>i<3||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'||getComputedStyle(e).backgroundImage!=='none').map(col)

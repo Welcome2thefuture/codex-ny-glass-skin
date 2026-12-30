@@ -9,7 +9,7 @@ const app=process.argv[2],codex=app==='Codex',agyZh=app==='AntigravityZh',themeA
 const photo=readFileSync(codex?'Codex.png':'Antigravity.jpg').toString('base64')
 const agyZhExe=join(homedir(),'Applications/Antigravity 中文.app/Contents/MacOS/Antigravity')
 const targetExe=codex?'/Applications/ChatGPT.app/Contents/MacOS/ChatGPT':(agyZh?agyZhExe:'/Applications/Antigravity.app/Contents/MacOS/Antigravity')
-const running=()=>spawnSync('/bin/ps',['-axo','comm='],{encoding:'utf8',env:{...process.env,LC_ALL:'en_US.UTF-8',LANG:'en_US.UTF-8'}}).stdout.split('\n').some(x=>x.trim()===targetExe)
+const running=()=>((spawnSync('/bin/ps',['-axo','comm='],{encoding:'utf8',env:{...process.env,LC_ALL:'en_US.UTF-8',LANG:'en_US.UTF-8'}}).stdout)||'').split('\n').some(x=>x.trim()===targetExe)
 if(running()){console.log('应用仍在运行，保留原会话');process.exit(1)}
 function inspect(){
  const q=s=>[...document.querySelectorAll(s)]
